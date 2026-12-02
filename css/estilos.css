@@ -1273,7 +1273,7 @@ em { font-style: italic; }
 .sv-servicio.is-activo { animation: sv-aparecer 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
 @keyframes sv-aparecer { from { opacity: 0; transform: translateY(14px); } }
 .sv-servicio__num { font: 400 30px/1.218 var(--serif); }
-.sv-servicio__titulo { margin-top: 2px; color: #000; font: 400 17px/1.06 var(--serif); }
+.sv-servicio__titulo { margin-top: 2px; color: #000; font: 400 15px/1.06 var(--serif); }
 .sv-servicio__texto { max-width: 410px; margin: 8px auto 0; color: #000; font: 300 12px/1.1 var(--sans); }
 .sv-servicio__texto strong { display: block; font-weight: 600; }
 
@@ -1332,7 +1332,7 @@ em { font-style: italic; }
   .sv-circulo { --c: 440px; --punto: 28px; }
   .sv-servicio { width: 70%; }
   .sv-servicio__num { font-size: 52px; }
-  .sv-servicio__titulo { margin-top: 4px; font-size: 28px; }
+  .sv-servicio__titulo { margin-top: 4px; font-size: 22px; }
   .sv-servicio__texto { margin-top: 16px; font-size: 14px; }
 
   /* Tipologías en dos columnas: texto (1fr) e imagen (680 de 1270 en Figma) */
@@ -1361,7 +1361,7 @@ em { font-style: italic; }
   .sv-circulo { --c: calc(480 * var(--s)); --punto: calc(30 * var(--s)); margin-top: calc(87.5 * var(--s)); }
   .sv-servicio { width: calc(340 * var(--s)); }
   .sv-servicio__num { font-size: calc(68 * var(--s)); }
-  .sv-servicio__titulo { margin-top: calc(6 * var(--s)); font-size: calc(36 * var(--s)); }
+  .sv-servicio__titulo { margin-top: calc(6 * var(--s)); font-size: calc(28 * var(--s)); } /* más pequeño que en Figma (36), a petición */
   .sv-servicio__texto { margin-top: calc(18 * var(--s)); font-size: max(12px, calc(14 * var(--s))); }
 
   .sv-tipos__escena { padding: calc(117.13 * var(--s)) var(--pad); }
