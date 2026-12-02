@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es" data-sk-lerp="0.08">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-CwWbBf7jQqvh/bJnN8zix/pIAcILUmqMV5j4DXi/Lmo='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Equipo | Savills Residencial</title>
+  <meta name="description" content="Equipo de Savills Residencial especializado en obra nueva: profesionales en España y a nivel global en la definición, posicionamiento y comercialización de proyectos residenciales.">
+
+  <!-- Favicon: logotipo de Savills -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- ScrollKit: siempre primero en el head -->
+  <script>document.documentElement.classList.add('sk-js');try{var s=sessionStorage,d=document.documentElement;if(s.getItem('sk-intro'))d.classList.add('sk-intro-seen');if(s.getItem('sk-transition'))d.classList.add('sk-arriving')}catch(e){}</script>
+  <link rel="stylesheet" href="scroll-kit/css/scroll-kit.css">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap">
+
+  <!-- CSS del proyecto (diseño) -->
+  <link rel="stylesheet" href="css/estilos.css?v=202612021145">
+</head>
+<body data-pagina="equipo">
+
+  <header class="cabecera" data-reveal="up" data-distance="-80" data-delay="0.1">
+    <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu">
+      <img src="icons/menu.svg" width="22" height="5" alt="">
+      <span>Menú</span>
+    </button>
+    <a class="cabecera__logo" href="index.html" aria-label="Savills, ir al inicio">
+      <img src="icons/logo-savills.svg" width="58" height="58" alt="Savills">
+    </a>
+    <a class="cabecera__web" href="https://www.savills.es" target="_blank" rel="noopener noreferrer">savills.es</a>
+  </header>
+
+  <main>
+    <!-- HERO: parallax de la imagen de fondo (E16) -->
+    <section class="hero" id="inicio" data-image-move="25">
+      <picture>
+        <source srcset="img/hero-equipo.avif" type="image/avif">
+        <img class="hero__video" src="img/hero-equipo.jpg" width="1440" height="1080" alt="" fetchpriority="high">
+      </picture>
+      <h1 class="hero__titulo">
+        <span class="hero__sub" data-reveal="lines" data-delay="0.2">Nuestro</span>
+        <span class="hero__main" data-reveal="lines" data-delay="0.4">EQUIPO</span>
+      </h1>
+      <a class="hero__scroll" href="#espana" aria-label="Bajar al contenido">
+        <img src="icons/scroll.svg" width="42" height="42" alt="">
+      </a>
+    </section>
+
+    <!-- EQUIPO EN ESPAÑA: cada tarjeta enlaza al LinkedIn de la persona (la
+         tarjeta entera es pulsable: el enlace del nombre la cubre con ::after) -->
+    <section class="eq-espana" id="espana">
+      <p class="eq-intro">Un equipo especializado en obra nueva, con amplia experiencia en la <em>definición</em>, <em>posicionamiento</em> y <em>comercialización</em> de proyectos residenciales a nivel local e internacional</p>
+      <div class="eq-linea" aria-hidden="true"></div>
+      <h2 class="eq-titulo">Nuestro equipo en <em>España</em></h2>
+      <ul class="eq-equipo">
+        <li class="eq-persona">
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-jose-felix.avif" type="image/avif">
+              <img src="img/eq-jose-felix.jpg" width="608" height="792" alt="" loading="lazy" decoding="async">
+            </picture>
+              <span class="eq-persona__ciudad">Málaga</span>
+          </div>
+          <h3 class="eq-persona__nombre"><a href="https://www.linkedin.com/in/jose-felix-perez-pe%C3%B1a-garrido-21705011/" target="_blank" rel="noopener noreferrer">José Félix <span class="sin-corte">Pérez-Peña</span><span class="sr-only"> (LinkedIn, se abre en otra pestaña)</span></a></h3>
+          <p class="eq-persona__cargo">Head of Andalucía</p>
+        </li>
+        <li class="eq-persona">
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-pablo.avif" type="image/avif">
+              <img src="img/eq-pablo.jpg" width="608" height="792" alt="" loading="lazy" decoding="async">
+            </picture>
+              <span class="eq-persona__ciudad">Barcelona</span>
+          </div>
+          <h3 class="eq-persona__nombre"><a href="https://www.linkedin.com/in/pablobalea/" target="_blank" rel="noopener noreferrer">Pablo Balea<span class="sr-only"> (LinkedIn, se abre en otra pestaña)</span></a></h3>
+          <p class="eq-persona__cargo">Head of Residential</p>
+        </li>
+        <li class="eq-persona">
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-ana.avif" type="image/avif">
+              <img src="img/eq-ana.jpg" width="608" height="792" alt="" loading="lazy" decoding="async">
+            </picture>
+              <span class="eq-persona__ciudad">Barcelona</span>
+          </div>
+          <h3 class="eq-persona__nombre"><a href="https://www.linkedin.com/in/ana-fernandez-rubiano-427591ba/" target="_blank" rel="noopener noreferrer">Ana Fernández<span class="sr-only"> (LinkedIn, se abre en otra pestaña)</span></a></h3>
+          <p class="eq-persona__cargo">New Develop. Sales Director</p>
+        </li>
+        <li class="eq-persona">
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-yolanda.avif" type="image/avif">
+              <img src="img/eq-yolanda.jpg" width="608" height="792" alt="" loading="lazy" decoding="async">
+            </picture>
+              <span class="eq-persona__ciudad">Madrid</span>
+          </div>
+          <h3 class="eq-persona__nombre"><a href="https://www.linkedin.com/in/yolandaruedapaneque/" target="_blank" rel="noopener noreferrer">Yolanda Rueda<span class="sr-only"> (LinkedIn, se abre en otra pestaña)</span></a></h3>
+          <p class="eq-persona__cargo">New Develop. Sales Director</p>
+        </li>
+        <li class="eq-persona">
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-beatriz.avif" type="image/avif">
+              <img src="img/eq-beatriz.jpg" width="608" height="794" alt="" loading="lazy" decoding="async">
+            </picture>
+              <span class="eq-persona__ciudad">Madrid</span>
+          </div>
+          <h3 class="eq-persona__nombre"><a href="https://www.linkedin.com/in/beatriz-hernandez-mingo-55833951/" target="_blank" rel="noopener noreferrer">Beatriz Hernández<span class="sr-only"> (LinkedIn, se abre en otra pestaña)</span></a></h3>
+          <p class="eq-persona__cargo">Head of Residential</p>
+        </li>
+        <li class="eq-persona">
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-jose-luis.avif" type="image/avif">
+              <img src="img/eq-jose-luis.jpg" width="608" height="794" alt="" loading="lazy" decoding="async">
+            </picture>
+              <span class="eq-persona__ciudad">Málaga</span>
+          </div>
+          <h3 class="eq-persona__nombre"><a href="https://www.linkedin.com/in/jose-luis-bravo-serrano/" target="_blank" rel="noopener noreferrer">José Luis Bravo<span class="sr-only"> (LinkedIn, se abre en otra pestaña)</span></a></h3>
+          <p class="eq-persona__cargo">Residential Sales Director</p>
+        </li>
+        <li class="eq-persona">
+          <!-- PENDIENTE: enlace a LinkedIn (no está en la web anterior) -->
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-alejandro.avif" type="image/avif">
+              <img src="img/eq-alejandro.jpg" width="608" height="792" alt="" loading="lazy" decoding="async">
+            </picture>
+              <span class="eq-persona__ciudad">Málaga</span>
+          </div>
+          <h3 class="eq-persona__nombre">Alejandro Martín</h3>
+          <p class="eq-persona__cargo">New Develop. Coordinator</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Capas que se apilan (E24): el pie sube por encima de la última sección -->
+  <div class="pila" data-stack data-shade="0.5">
+    <!-- EQUIPO GLOBAL: sobre azul marino con la imagen de la Tierra de fondo -->
+    <section class="eq-global" id="global">
+      <picture class="eq-global__fondo">
+        <source srcset="img/eq-fondo-global.avif" type="image/avif">
+        <img src="img/eq-fondo-global.jpg" width="1920" height="1820" alt="" loading="lazy" decoding="async">
+      </picture>
+      <h2 class="eq-titulo eq-titulo--global">Nuestro equipo a nivel <em>Global</em></h2>
+      <ul class="eq-equipo">
+        <li class="eq-persona">
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-andrew.avif" type="image/avif">
+              <img src="img/eq-andrew.jpg" width="364" height="474" alt="" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <h3 class="eq-persona__nombre"><a href="https://www.linkedin.com/in/andrew-hawkins-146a721/" target="_blank" rel="noopener noreferrer">Andrew Hawkins<span class="sr-only"> (LinkedIn, se abre en otra pestaña)</span></a></h3>
+          <p class="eq-persona__cargo">Head of Global Residential Develop. Sales</p>
+        </li>
+        <li class="eq-persona">
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-sinead.avif" type="image/avif">
+              <img src="img/eq-sinead.jpg" width="608" height="792" alt="" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <h3 class="eq-persona__nombre"><a href="https://www.linkedin.com/in/sin%C3%A9ad-canning-78949928/" target="_blank" rel="noopener noreferrer">Sinead Canning<span class="sr-only"> (LinkedIn, se abre en otra pestaña)</span></a></h3>
+          <p class="eq-persona__cargo">Director Global Residential Development Sales</p>
+        </li>
+        <li class="eq-persona">
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-odge.avif" type="image/avif">
+              <img src="img/eq-odge.jpg" width="608" height="792" alt="" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <h3 class="eq-persona__nombre"><a href="https://www.linkedin.com/in/odge-davey-b45828a1/" target="_blank" rel="noopener noreferrer">Odge Davey<span class="sr-only"> (LinkedIn, se abre en otra pestaña)</span></a></h3>
+          <p class="eq-persona__cargo">Head of International Sales</p>
+        </li>
+        <li class="eq-persona">
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-hud.avif" type="image/avif">
+              <img src="img/eq-hud.jpg" width="336" height="438" alt="" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <h3 class="eq-persona__nombre"><a href="https://www.linkedin.com/in/hud-anwar-b41259182/" target="_blank" rel="noopener noreferrer">Hud Anwar<span class="sr-only"> (LinkedIn, se abre en otra pestaña)</span></a></h3>
+          <p class="eq-persona__cargo">Associate</p>
+        </li>
+        <li class="eq-persona">
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-maria.avif" type="image/avif">
+              <img src="img/eq-maria.jpg" width="608" height="792" alt="" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <h3 class="eq-persona__nombre"><a href="https://www.linkedin.com/in/mariasanturio/" target="_blank" rel="noopener noreferrer">Maria Santurio<span class="sr-only"> (LinkedIn, se abre en otra pestaña)</span></a></h3>
+          <p class="eq-persona__cargo">Head of Spanish Desk</p>
+        </li>
+        <li class="eq-persona">
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-adrienne.avif" type="image/avif">
+              <img src="img/eq-adrienne.jpg" width="608" height="792" alt="" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <h3 class="eq-persona__nombre"><a href="https://www.linkedin.com/in/adrienne-li/" target="_blank" rel="noopener noreferrer">Adrienne Li<span class="sr-only"> (LinkedIn, se abre en otra pestaña)</span></a></h3>
+          <p class="eq-persona__cargo">Senior Marketing Manager</p>
+        </li>
+        <li class="eq-persona">
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-asha.avif" type="image/avif">
+              <img src="img/eq-asha.jpg" width="608" height="792" alt="" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <h3 class="eq-persona__nombre"><a href="https://www.linkedin.com/in/asha-jandu-69a51b8b/" target="_blank" rel="noopener noreferrer">Asha Jandu<span class="sr-only"> (LinkedIn, se abre en otra pestaña)</span></a></h3>
+          <p class="eq-persona__cargo">International Residential Marketing Manager</p>
+        </li>
+        <li class="eq-persona">
+          <div class="eq-persona__foto">
+            <picture>
+              <source srcset="img/eq-niki.avif" type="image/avif">
+              <img src="img/eq-niki.jpg" width="608" height="792" alt="" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <h3 class="eq-persona__nombre"><a href="https://www.linkedin.com/in/niki-riley/" target="_blank" rel="noopener noreferrer">Niki Riley<span class="sr-only"> (LinkedIn, se abre en otra pestaña)</span></a></h3>
+          <p class="eq-persona__cargo">PR Director</p>
+        </li>
+      </ul>
+    </section>
+
+  <!-- FOOTER -->
+  <footer class="pie">
+    <a class="pie__logo" href="index.html" aria-label="Savills, ir al inicio">
+      <img src="icons/logo-savills.svg" width="58" height="58" alt="Savills">
+    </a>
+    <nav aria-label="Pie de página">
+      <ul class="pie__nav" data-reveal="children" data-stagger="0.06" data-distance="20">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="red-internacional.html">Red internacional</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="track-record.html">Track Record</a></li>
+        <li><a href="equipo.html">Equipo</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="pie__centro" data-reveal="up"><p class="pie__lema" data-foco>Sabemos<br> lo que significa<br> encontrar<br> tu <em>nuevo hogar</em></p></div>
+    <a class="pie__subir" href="#inicio" aria-label="Volver arriba">
+      <img src="icons/subir.svg" width="34" height="34" alt="">
+    </a>
+    <p class="pie__marca" data-reveal="chars" data-stagger="0.03" data-start="top bottom">Savills residencial</p>
+  </footer>
+  </div>
+
+  <!-- MENÚ DESPLEGADO -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" inert>
+    <nav class="menu__nav" aria-label="Principal">
+      <ul>
+        <li><a href="index.html" data-foto="inicio">Inicio</a></li>
+        <li><a href="red-internacional.html" data-foto="red">Red Internacional</a></li>
+        <li><a href="servicios.html" data-foto="servicios">Servicios</a></li>
+        <li><a href="track-record.html" data-foto="track">Track Record</a></li>
+        <li><a href="equipo.html" data-foto="equipo">Equipo</a></li>
+        <li><a href="#contacto" data-foto="contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="menu__lateral">
+      <button class="menu__cerrar" type="button" aria-label="Cerrar menú">
+        <img src="icons/cerrar.svg" width="24" height="24" alt="">
+      </button>
+      <!-- Imagen del hero de cada sección; cambia al pasar el ratón por cada enlace -->
+      <div class="menu__imagen" aria-hidden="true">
+        <img class="menu__foto is-activa" data-foto="inicio" src="img/hero-poster.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
+        <picture>
+          <source srcset="img/hero-red.avif" type="image/avif">
+          <img class="menu__foto" data-foto="red" src="img/hero-red.jpg" width="1440" height="1080" alt="" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source srcset="img/hero-servicios.avif" type="image/avif">
+          <img class="menu__foto" data-foto="servicios" src="img/hero-servicios.jpg" width="1440" height="1080" alt="" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source srcset="img/hero-track.avif" type="image/avif">
+          <img class="menu__foto" data-foto="track" src="img/hero-track.jpg" width="1440" height="1080" alt="" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source srcset="img/hero-equipo.avif" type="image/avif">
+          <img class="menu__foto" data-foto="equipo" src="img/hero-equipo.jpg" width="1440" height="1080" alt="" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source srcset="img/hero-contacto.avif" type="image/avif">
+          <img class="menu__foto" data-foto="contacto" src="img/hero-contacto.jpg" width="1440" height="960" alt="" loading="lazy" decoding="async">
+        </picture>
+      </div>
+    </div>
+
+    <a class="menu__logo" href="index.html" aria-label="Savills, ir al inicio">
+      <img src="icons/logo-savills.svg" width="77" height="77" alt="Savills">
+    </a>
+
+    <div class="menu__pie">
+      <div class="menu__contacto">
+        <p class="menu__contacto-titulo">CONTACTO</p>
+        <p class="menu__oficina"><span>Barcelona</span>(+34) <a href="tel:+34934395454">934 39 54 54</a></p>
+        <p class="menu__oficina"><span>Madrid</span>(+34) <a href="tel:+34913191314">913 19 13 14</a></p>
+        <p class="menu__oficina"><span>Málaga</span>(+34) <a href="tel:+34952062782">952 06 27 82</a></p>
+      </div>
+      <a class="menu__web" href="https://www.savills.es" target="_blank" rel="noopener noreferrer">savills.es</a>
+    </div>
+  </div>
+
+  <!-- ScrollKit: librerías al final, en este orden -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" integrity="sha384-SWJ0lLVRoipvHh59xj0pL7uC7Ih51F+5smaFtrG+2nr+TlDZU5SYJHmxfolbeNTr" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" integrity="sha384-R18XzqnxvVLEF+BYfhpmDx30v7eP83fAckyfoRzK7/Uf6nGqufcmsk0eAKo7S3RU" crossorigin="anonymous"></script>
+  <script src="scroll-kit/js/scroll-kit.js"></script>
+
+  <!-- JS del proyecto -->
+  <script src="js/main.js?v=202612021145"></script>
+</body>
+</html>

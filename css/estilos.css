@@ -1811,3 +1811,85 @@ em { font-style: italic; }
   }
   .tr-proyecto__ver { padding: calc(16 * var(--s)) calc(30 * var(--s)); font-size: max(12px, calc(14 * var(--s))); }
 }
+
+/* =========================================================
+   Página Equipo (equipo.html)
+   ========================================================= */
+
+/* Tarjetas de persona: foto (304 × 397 a 1440 px), ciudad en una etiqueta
+   amarilla sobre la foto, nombre y cargo. Filas centradas: 4 por fila en
+   escritorio (la segunda de España, con 3, queda centrada como en Figma).
+   El enlace a LinkedIn está en el nombre y su ::after cubre toda la tarjeta */
+.eq-espana { padding: 64px var(--pad) 80px; background: var(--crema); color: var(--navy); text-align: center; }
+.eq-intro { max-width: 1275px; margin-inline: auto; font: 400 clamp(24px, 4.2vw, 45px)/1.06 var(--serif); }
+.eq-linea { width: 100px; height: 2.5px; margin: 40px auto 0; background: var(--navy); }
+.eq-titulo { margin-top: 48px; font: 400 clamp(30px, 5vw, 45px)/1.06 var(--serif); }
+.eq-equipo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px 12px;
+  margin-top: 40px;
+}
+.eq-persona { position: relative; flex: 0 0 calc((100% - 12px) / 2); }
+.eq-persona__foto { position: relative; aspect-ratio: 304 / 397; overflow: hidden; }
+.eq-persona__foto img { width: 100%; height: 100%; object-fit: cover; }
+.eq-persona__ciudad {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  min-width: 72px;
+  padding: 0 8px;
+  background: var(--amarillo);
+  color: #000;
+  font: 300 12px/22px var(--sans);
+  transform: translateX(-50%);
+}
+.eq-persona__nombre { margin-top: 10px; font: italic 400 20px/1.06 var(--serif); }
+.eq-persona__nombre a::after { content: ""; position: absolute; inset: 0; }
+.eq-persona__nombre a:focus-visible { outline: none; }
+.eq-persona:focus-within { outline: 2px solid var(--amarillo); outline-offset: 4px; }
+/* Alto de dos líneas para todos los cargos: las filas quedan alineadas aunque alguno ocupe dos */
+.eq-persona__cargo { min-height: 2.2em; margin-top: 6px; color: #000; font: 300 12px/1.1 var(--sans); }
+
+/* Equipo global: azul marino con la Tierra de fondo */
+.eq-global {
+  position: relative;
+  overflow: hidden;
+  padding: 64px var(--pad) 80px;
+  background: var(--navy);
+  color: var(--crema);
+  text-align: center;
+}
+.eq-global__fondo { position: absolute; inset: 0; display: block; }
+.eq-global__fondo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.eq-global > :not(.eq-global__fondo) { position: relative; }
+.eq-titulo--global { margin-top: 0; }
+.eq-global .eq-persona__cargo { color: #fff; }
+
+@media (min-width: 768px) {
+  .eq-persona { flex-basis: calc((100% - 2 * 18px) / 3); }
+  .eq-equipo { column-gap: 18px; }
+}
+
+@media (min-width: 1024px) {
+  .eq-espana { padding: calc(103.3 * var(--s)) var(--pad) calc(107 * var(--s)); }
+  .eq-intro { max-width: calc(1274.77 * var(--s)); font-size: calc(45 * var(--s)); }
+  .eq-linea { width: calc(100 * var(--s)); height: calc(2.5 * var(--s)); margin-top: calc(52.4 * var(--s)); }
+  .eq-titulo { margin-top: calc(65.9 * var(--s)); font-size: calc(45 * var(--s)); }
+  .eq-equipo { gap: calc(55 * var(--s)) calc(18 * var(--s)); margin-top: calc(67.1 * var(--s)); }
+  .eq-persona { flex: 0 0 calc(304 * var(--s)); }
+  .eq-persona__ciudad {
+    bottom: calc(11 * var(--s));
+    width: calc(98 * var(--s));
+    min-width: 0;
+    padding: 0;
+    font-size: max(12px, calc(14 * var(--s)));
+    line-height: calc(26 * var(--s));
+  }
+  .eq-persona__nombre { margin-top: calc(10 * var(--s)); font-size: calc(30 * var(--s)); }
+  .eq-persona__cargo { margin-top: calc(7 * var(--s)); font-size: max(12px, calc(14 * var(--s))); }
+  .eq-global { padding: calc(97 * var(--s)) var(--pad) calc(114 * var(--s)); }
+  .eq-titulo--global { margin-top: 0; }
+  .eq-global .eq-equipo { margin-top: calc(97.3 * var(--s)); }
+}
