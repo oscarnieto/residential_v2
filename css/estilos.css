@@ -1272,7 +1272,12 @@ em { font-style: italic; }
 .sv-servicio { grid-area: 1 / 1; width: 68%; align-self: center; pointer-events: auto; }
 .sv-servicio.is-activo { animation: sv-aparecer 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
 @keyframes sv-aparecer { from { opacity: 0; transform: translateY(14px); } }
-.sv-servicio__num { font: 400 30px/1.218 var(--serif); }
+/* Las cifras del número son bajas (de estilo antiguo): su caja deja arriba un hueco
+   vacío de casi medio cuerpo. Se recorta para que el espacio visible sobre el número
+   y bajo el texto sea el mismo y el conjunto quede centrado en el círculo */
+.sv-servicio__num { margin-top: -0.45em; font: 400 30px/1.218 var(--serif); }
+/* 6 y 8 son cifras altas: suben más que el 0 y el hueco que queda encima es menor */
+.sv-servicio__num--alto { margin-top: -0.26em; }
 .sv-servicio__titulo { margin-top: 2px; color: #000; font: 400 15px/1.06 var(--serif); }
 .sv-servicio__texto { max-width: 410px; margin: 8px auto 0; color: #000; font: 300 12px/1.1 var(--sans); }
 .sv-servicio__texto strong { display: block; font-weight: 600; }
