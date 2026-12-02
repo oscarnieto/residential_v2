@@ -1880,13 +1880,13 @@ em { font-style: italic; }
 }
 .eq-persona--enlace:hover .eq-persona__foto img { transform: scale(1.04); }
 .eq-persona--enlace:hover .eq-persona__etiqueta,
-.eq-persona--enlace:focus-within .eq-persona__etiqueta { box-shadow: 0 4px 14px rgba(37, 39, 58, 0.28); }
+.eq-persona--enlace:has(a:focus-visible) .eq-persona__etiqueta { box-shadow: 0 4px 14px rgba(37, 39, 58, 0.28); }
 .eq-persona--enlace:hover .eq-persona__ciudad,
-.eq-persona--enlace:focus-within .eq-persona__ciudad { transform: translateX(-2px); }
+.eq-persona--enlace:has(a:focus-visible) .eq-persona__ciudad { transform: translateX(-2px); }
 .eq-persona--enlace:hover .eq-persona__linkedin,
-.eq-persona--enlace:focus-within .eq-persona__linkedin { width: 26px; opacity: 1; }
+.eq-persona--enlace:has(a:focus-visible) .eq-persona__linkedin { width: 26px; opacity: 1; }
 .eq-persona--enlace:hover .eq-persona__linkedin svg,
-.eq-persona--enlace:focus-within .eq-persona__linkedin svg { transform: none; }
+.eq-persona--enlace:has(a:focus-visible) .eq-persona__linkedin svg { transform: none; }
 @media (hover: none) {
   .eq-persona--enlace .eq-persona__linkedin { width: 26px; opacity: 1; }
   .eq-persona--enlace .eq-persona__linkedin svg { transform: none; }
@@ -1898,7 +1898,8 @@ em { font-style: italic; }
 .eq-persona__nombre { margin-top: 10px; font: italic 400 20px/1.06 var(--serif); }
 .eq-persona__nombre a::after { content: ""; position: absolute; inset: 0; }
 .eq-persona__nombre a:focus-visible { outline: none; }
-.eq-persona:focus-within { outline: 2px solid var(--amarillo); outline-offset: 4px; }
+/* Marco de foco solo con teclado (al hacer clic no aparece) */
+.eq-persona:has(a:focus-visible) { outline: 2px solid var(--amarillo); outline-offset: 4px; }
 /* Alto de dos líneas para todos los cargos: las filas quedan alineadas aunque alguno ocupe dos */
 .eq-persona__cargo { min-height: 2.2em; margin-top: 6px; color: #000; font: 300 12px/1.1 var(--sans); }
 
@@ -1942,7 +1943,7 @@ em { font-style: italic; }
   .eq-persona__etiqueta--icono .eq-persona__linkedin { height: calc(26 * var(--s)); }
   .eq-persona__linkedin svg { width: calc(14 * var(--s)); height: calc(14 * var(--s)); }
   .eq-persona--enlace:hover .eq-persona__linkedin,
-  .eq-persona--enlace:focus-within .eq-persona__linkedin { width: calc(30 * var(--s)); }
+  .eq-persona--enlace:has(a:focus-visible) .eq-persona__linkedin { width: calc(30 * var(--s)); }
   .eq-persona__nombre { margin-top: calc(10 * var(--s)); font-size: calc(30 * var(--s)); }
   .eq-persona__cargo { margin-top: calc(7 * var(--s)); font-size: max(12px, calc(14 * var(--s))); }
   .eq-global { padding: calc(97 * var(--s)) var(--pad) calc(114 * var(--s)); }
