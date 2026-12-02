@@ -1833,17 +1833,67 @@ em { font-style: italic; }
 }
 .eq-persona { position: relative; flex: 0 0 calc((100% - 12px) / 2); }
 .eq-persona__foto { position: relative; aspect-ratio: 304 / 397; overflow: hidden; }
-.eq-persona__foto img { width: 100%; height: 100%; object-fit: cover; }
-.eq-persona__ciudad {
+.eq-persona__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Etiqueta amarilla: ciudad y, en las personas con LinkedIn, el icono, que se
+   despliega al pasar el ratón (en táctil se ve siempre). En el equipo global
+   no hay ciudad: la etiqueta es solo el icono */
+.eq-persona__etiqueta {
   position: absolute;
   left: 50%;
   bottom: 8px;
-  min-width: 72px;
-  padding: 0 8px;
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
   background: var(--amarillo);
   color: #000;
-  font: 300 12px/22px var(--sans);
   transform: translateX(-50%);
+  transition: box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.eq-persona__ciudad {
+  min-width: 72px;
+  padding: 0 8px;
+  font: 300 12px/22px var(--sans);
+  white-space: nowrap;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.eq-persona__linkedin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  opacity: 0;
+  border-left: 1px solid rgba(28, 28, 28, 0.22);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.eq-persona__etiqueta--icono .eq-persona__linkedin { height: 22px; border-left: 0; }
+.eq-persona__linkedin svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+  transform: translateX(5px);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.eq-persona--enlace:hover .eq-persona__foto img { transform: scale(1.04); }
+.eq-persona--enlace:hover .eq-persona__etiqueta,
+.eq-persona--enlace:focus-within .eq-persona__etiqueta { box-shadow: 0 4px 14px rgba(37, 39, 58, 0.28); }
+.eq-persona--enlace:hover .eq-persona__ciudad,
+.eq-persona--enlace:focus-within .eq-persona__ciudad { transform: translateX(-2px); }
+.eq-persona--enlace:hover .eq-persona__linkedin,
+.eq-persona--enlace:focus-within .eq-persona__linkedin { width: 26px; opacity: 1; }
+.eq-persona--enlace:hover .eq-persona__linkedin svg,
+.eq-persona--enlace:focus-within .eq-persona__linkedin svg { transform: none; }
+@media (hover: none) {
+  .eq-persona--enlace .eq-persona__linkedin { width: 26px; opacity: 1; }
+  .eq-persona--enlace .eq-persona__linkedin svg { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eq-persona__foto img, .eq-persona__etiqueta, .eq-persona__ciudad,
+  .eq-persona__linkedin, .eq-persona__linkedin svg { transition: none; }
 }
 .eq-persona__nombre { margin-top: 10px; font: italic 400 20px/1.06 var(--serif); }
 .eq-persona__nombre a::after { content: ""; position: absolute; inset: 0; }
@@ -1861,8 +1911,9 @@ em { font-style: italic; }
   color: var(--crema);
   text-align: center;
 }
-.eq-global__fondo { position: absolute; inset: 0; display: block; }
-.eq-global__fondo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+/* Marco del fondo (E16: la imagen se desplaza dentro con el scroll) */
+.eq-global__fondo { position: absolute; inset: 0; }
+.eq-global__fondo img { object-position: 50% 100%; }
 .eq-global > :not(.eq-global__fondo) { position: relative; }
 .eq-titulo--global { margin-top: 0; }
 .eq-global .eq-persona__cargo { color: #fff; }
@@ -1879,14 +1930,19 @@ em { font-style: italic; }
   .eq-titulo { margin-top: calc(65.9 * var(--s)); font-size: calc(45 * var(--s)); }
   .eq-equipo { gap: calc(55 * var(--s)) calc(18 * var(--s)); margin-top: calc(67.1 * var(--s)); }
   .eq-persona { flex: 0 0 calc(304 * var(--s)); }
+  .eq-persona__etiqueta { bottom: calc(11 * var(--s)); }
   .eq-persona__ciudad {
-    bottom: calc(11 * var(--s));
     width: calc(98 * var(--s));
     min-width: 0;
     padding: 0;
     font-size: max(12px, calc(14 * var(--s)));
     line-height: calc(26 * var(--s));
+    text-align: center;
   }
+  .eq-persona__etiqueta--icono .eq-persona__linkedin { height: calc(26 * var(--s)); }
+  .eq-persona__linkedin svg { width: calc(14 * var(--s)); height: calc(14 * var(--s)); }
+  .eq-persona--enlace:hover .eq-persona__linkedin,
+  .eq-persona--enlace:focus-within .eq-persona__linkedin { width: calc(30 * var(--s)); }
   .eq-persona__nombre { margin-top: calc(10 * var(--s)); font-size: calc(30 * var(--s)); }
   .eq-persona__cargo { margin-top: calc(7 * var(--s)); font-size: max(12px, calc(14 * var(--s))); }
   .eq-global { padding: calc(97 * var(--s)) var(--pad) calc(114 * var(--s)); }
