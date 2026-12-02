@@ -774,6 +774,16 @@ em { font-style: italic; }
 /* Hero con imagen: el <picture> sale del grid para no desplazar el título */
 .hero > picture { position: absolute; inset: 0; display: block; }
 
+/* Zoom lento de la imagen de portada al cargar (pedido expresamente; fuera del kit:
+   E17 solo hace zoom con el scroll). Escala la <img> y no el <picture>, que mueve E16 */
+@media (prefers-reduced-motion: no-preference) {
+  .hero > picture > img { animation: hero-zoom 14s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+}
+@keyframes hero-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
 /* El título largo necesita ser algo más pequeño en móvil para caber */
 @media (max-width: 1023px) {
   .hero__main--largo { font-size: clamp(24px, 6.6vw, 75px); }
