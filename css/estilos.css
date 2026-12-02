@@ -1823,7 +1823,7 @@ em { font-style: italic; }
 .eq-espana { padding: 64px var(--pad) 80px; background: var(--crema); color: var(--navy); text-align: center; }
 .eq-intro { max-width: 1275px; margin-inline: auto; font: 400 clamp(24px, 4.2vw, 45px)/1.06 var(--serif); }
 .eq-linea { width: 100px; height: 2.5px; margin: 40px auto 0; background: var(--navy); }
-.eq-titulo { margin-top: 48px; font: 400 clamp(30px, 5vw, 45px)/1.06 var(--serif); }
+.eq-titulo { margin-top: 48px; font: 400 clamp(24px, 4vw, 34px)/1.06 var(--serif); } /* más pequeño que en Figma (45), a petición */
 .eq-equipo {
   display: flex;
   flex-wrap: wrap;
@@ -1928,7 +1928,7 @@ em { font-style: italic; }
   .eq-espana { padding: calc(103.3 * var(--s)) var(--pad) calc(107 * var(--s)); }
   .eq-intro { max-width: calc(1274.77 * var(--s)); font-size: calc(45 * var(--s)); }
   .eq-linea { width: calc(100 * var(--s)); height: calc(2.5 * var(--s)); margin-top: calc(52.4 * var(--s)); }
-  .eq-titulo { margin-top: calc(65.9 * var(--s)); font-size: calc(45 * var(--s)); }
+  .eq-titulo { margin-top: calc(65.9 * var(--s)); font-size: calc(34 * var(--s)); }
   .eq-equipo { gap: calc(55 * var(--s)) calc(18 * var(--s)); margin-top: calc(67.1 * var(--s)); }
   .eq-persona { flex: 0 0 calc(304 * var(--s)); }
   .eq-persona__etiqueta { bottom: calc(11 * var(--s)); }
