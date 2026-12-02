@@ -1649,7 +1649,7 @@ em { font-style: italic; }
    al pasar el ratón */
 .tr-logos {
   --hueco-x: 16px;
-  --hueco-y: 16px;
+  --hueco-y: 28px;
   padding: 64px var(--pad) 80px;
   background: var(--crema);
   color: var(--navy);
@@ -1702,7 +1702,7 @@ em { font-style: italic; }
   .tr-logo:nth-child(4n)::after { display: none; }
 }
 @media (min-width: 1024px) {
-  .tr-logos { --hueco-x: calc(22.4 * var(--s)); --hueco-y: calc(19.73 * var(--s)); padding: calc(130.3 * var(--s)) 0 calc(122.3 * var(--s)); }
+  .tr-logos { --hueco-x: calc(22.4 * var(--s)); --hueco-y: calc(40 * var(--s)); /* más que en Figma (19,73), a petición */ padding: calc(130.3 * var(--s)) 0 calc(122.3 * var(--s)); }
   .tr-logos__titulo { max-width: calc(900 * var(--s)); font-size: calc(45 * var(--s)); } /* más ancho que en Figma: el texto real es más largo */
   .tr-logos__texto { max-width: calc(717.37 * var(--s)); margin-top: calc(19.73 * var(--s)); font-size: max(12px, calc(14 * var(--s))); }
   /* 7 + 6 logotipos (13): 14 pistas y la segunda fila desplazada medio logo */
