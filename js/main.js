@@ -770,6 +770,16 @@
     actualizar();
   });
 
+  /* ---------- Logotipos de promotoras (Track Record) ----------
+     Proporción de cada logotipo (--r = ancho / alto, de sus atributos) para que
+     el CSS les dé un tamaño de superficie parecido: los alargados más anchos y
+     bajos, los compactos más estrechos y altos. */
+  document.querySelectorAll('.tr-logo img').forEach(function (img) {
+    var w = parseFloat(img.getAttribute('width'));
+    var h = parseFloat(img.getAttribute('height'));
+    if (w && h) img.style.setProperty('--r', (w / h).toFixed(3));
+  });
+
   /* ---------- Pie: foco de luz que sigue al ratón sobre el lema ---------- */
   var lema = document.querySelector('[data-foco]');
   if (lema && window.matchMedia('(hover: hover)').matches) {

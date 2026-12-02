@@ -1640,6 +1640,79 @@ em { font-style: italic; }
   .tr-proyecto__enlace:hover .tr-proyecto__pie::after { transform: none; transform-origin: left center; }
 }
 
+/* ---------- Promotoras: logotipos (Figma, section-6) ----------
+   Rejilla con separadores: línea vertical en el centro del hueco entre logos y
+   línea horizontal bajo cada logo de las filas que tienen otra debajo (cruces
+   con hueco, como en Figma). Cada logo ocupa 2 pistas de la rejilla para poder
+   centrar una fila incompleta. Tamaño de cada logo según su proporción (--r,
+   puesta por js/main.js) para que todos pesen parecido. Gris oscuro y en color
+   al pasar el ratón */
+.tr-logos {
+  --hueco-x: 16px;
+  --hueco-y: 16px;
+  padding: 64px var(--pad) 80px;
+  background: var(--crema);
+  color: var(--navy);
+  text-align: center;
+}
+.tr-logos__titulo { max-width: 625px; margin-inline: auto; font: 400 clamp(30px, 5vw, 45px)/1.06 var(--serif); }
+.tr-logos__texto { max-width: 717px; margin: 16px auto 0; color: #000; font: 300 14px/1.1 var(--sans); }
+.tr-logos__lista {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--hueco-y) var(--hueco-x);
+  margin-top: 48px;
+}
+.tr-logo {
+  position: relative;
+  display: grid;
+  grid-column: span 2;
+  place-items: center;
+  height: 96px;
+}
+.tr-logo img {
+  width: min(85%, calc(44px * sqrt(var(--r, 3))));
+  height: auto;
+  max-height: 70%;
+  object-fit: contain;
+  filter: brightness(0) invert(0.3); /* gris oscuro */
+  transition: filter 0.4s ease;
+}
+@media (hover: hover) {
+  .tr-logo:hover img { filter: none; }
+}
+.tr-logo::after,
+.tr-logo::before {
+  content: "";
+  position: absolute;
+  background: rgba(0, 0, 0, 0.38);
+}
+.tr-logo::after { top: 0; bottom: 0; right: calc(var(--hueco-x) / -2 - 0.5px); width: 1px; }
+.tr-logo::before { left: 0; right: 0; bottom: calc(var(--hueco-y) / -2 - 0.5px); height: 1px; }
+.tr-logo:last-child::after,
+.tr-logo:last-child::before { display: none; }
+@media (max-width: 767px) {
+  .tr-logo:last-child:nth-child(odd) { grid-column: 2 / span 2; }
+  .tr-logo:nth-child(2n)::after { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tr-logos__lista { grid-template-columns: repeat(8, 1fr); }
+  .tr-logo:nth-child(13) { grid-column: 4 / span 2; }
+  .tr-logo:nth-child(4n)::after { display: none; }
+}
+@media (min-width: 1024px) {
+  .tr-logos { --hueco-x: calc(22.4 * var(--s)); --hueco-y: calc(19.73 * var(--s)); padding: calc(130.3 * var(--s)) 0 calc(122.3 * var(--s)); }
+  .tr-logos__titulo { max-width: calc(900 * var(--s)); font-size: calc(45 * var(--s)); } /* más ancho que en Figma: el texto real es más largo */
+  .tr-logos__texto { max-width: calc(717.37 * var(--s)); margin-top: calc(19.73 * var(--s)); font-size: max(12px, calc(14 * var(--s))); }
+  /* 7 + 6 logotipos (13): 14 pistas y la segunda fila desplazada medio logo */
+  .tr-logos__lista { grid-template-columns: repeat(14, 1fr); width: calc(1264 * var(--s)); margin: calc(48.3 * var(--s)) auto 0; }
+  .tr-logo { height: calc(114.41 * var(--s)); }
+  .tr-logo:nth-child(8) { grid-column: 2 / span 2; }
+  .tr-logo:nth-child(7)::after { display: none; }
+  .tr-logo:nth-child(n + 8)::before { display: none; }
+  .tr-logo img { width: min(85%, calc(51 * var(--s) * sqrt(var(--r, 3)))); }
+}
+
 /* ---------- Track Record: proyectos a pantalla completa ----------
    Cada <article> es una capa de la pila (E24): queda fija y la siguiente sube
    por encima. Sin z-index, para que el oscurecido del kit (::after) cubra todo */
