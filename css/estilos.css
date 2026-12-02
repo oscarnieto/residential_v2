@@ -1657,6 +1657,7 @@ em { font-style: italic; }
 }
 .tr-logos__titulo { max-width: 625px; margin-inline: auto; font: 400 clamp(30px, 5vw, 45px)/1.06 var(--serif); }
 .tr-logos__texto { max-width: 717px; margin: 16px auto 0; color: #000; font: 300 14px/1.1 var(--sans); }
+.tr-logos__texto strong { font-weight: 700; }
 .tr-logos__lista {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1685,7 +1686,7 @@ em { font-style: italic; }
 .tr-logo::before {
   content: "";
   position: absolute;
-  background: rgba(0, 0, 0, 0.38);
+  background: rgba(0, 0, 0, 0.1); /* más sutiles que en Figma (0,38), a petición */
 }
 .tr-logo::after { top: 0; bottom: 0; right: calc(var(--hueco-x) / -2 - 0.5px); width: 1px; }
 .tr-logo::before { left: 0; right: 0; bottom: calc(var(--hueco-y) / -2 - 0.5px); height: 1px; }
