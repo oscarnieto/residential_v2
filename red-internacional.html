@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
-  <link rel="stylesheet" href="css/estilos.css?v=202612031012">
+  <link rel="stylesheet" href="css/estilos.css?v=202612031046">
 </head>
 <body data-pagina="red">
 
@@ -31,7 +31,7 @@
        (mix-blend-mode) y se oculta al llegar al pie (js/main.js) -->
   <div class="menu-fijo" data-reveal="up" data-distance="-80" data-delay="0.1">
     <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu">
-      <img src="icons/menu.svg" width="22" height="5" alt="">
+      <span class="cabecera__icono" aria-hidden="true"></span>
       <span>Menú</span>
     </button>
   </div>
@@ -276,7 +276,7 @@
 
     <div class="menu__lateral">
       <button class="menu__cerrar" type="button" aria-label="Cerrar menú">
-        <img src="icons/cerrar.svg" width="24" height="24" alt="">
+        <span class="menu__x" aria-hidden="true"></span>
       </button>
       <!-- Imagen del hero de cada sección; cambia al pasar el ratón por cada enlace -->
       <div class="menu__imagen" aria-hidden="true">
@@ -327,6 +327,6 @@
   <script src="scroll-kit/js/scroll-kit.js"></script>
 
   <!-- JS del proyecto -->
-  <script src="js/main.js?v=202612031012"></script>
+  <script src="js/main.js?v=202612031046"></script>
 </body>
 </html>

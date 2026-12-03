@@ -116,6 +116,28 @@ em { font-style: italic; }
   font: 400 12px/1.218 var(--sans);
   mix-blend-mode: difference;
 }
+/* Icono del botón: dos rayas de 1 px y 22 px (como icons/menu.svg). Al pasar el
+   ratón, la de arriba se acorta hacia la izquierda */
+.cabecera__icono { position: relative; display: block; flex: none; width: 22px; height: 5px; }
+.cabecera__icono::before,
+.cabecera__icono::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+}
+.cabecera__icono::before {
+  top: 0;
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cabecera__icono::after { bottom: 0; }
+.cabecera__menu:focus-visible .cabecera__icono::before { transform: scaleX(0.5); }
+@media (hover: hover) and (pointer: fine) {
+  .cabecera__menu:hover .cabecera__icono::before { transform: scaleX(0.5); }
+}
 .menu-fijo .cabecera__menu { transition: opacity 0.4s ease, visibility 0s; }
 .menu-fijo.is-oculto .cabecera__menu { opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s 0.4s; }
 
@@ -534,7 +556,8 @@ em { font-style: italic; }
   color: #000;
   transform: translateY(-100%);
   visibility: hidden;
-  transition: transform 0.7s cubic-bezier(0.77, 0, 0.18, 1), visibility 0s 0.7s;
+  /* Al cerrar, el menú espera 0,25 s para que se vea la X convertirse en = */
+  transition: transform 0.7s cubic-bezier(0.77, 0, 0.18, 1) 0.25s, visibility 0s 0.95s;
 }
 .menu.is-abierto {
   transform: none;
@@ -557,7 +580,28 @@ em { font-style: italic; }
 .menu__nav a:focus-visible { background-position: 0 0; }
 .menu__lateral { grid-column: 2; grid-row: 1; position: relative; }
 .menu__cerrar { display: block; width: 23px; padding: 0; }
-.menu__cerrar img { width: 100%; }
+/* Icono de cerrar: dos trazos de 1 px (#8d8d8d). Con el menú cerrado son las dos
+   rayas del icono «Menú» (=); al abrirse giran ±45° y forman la X, y al pulsarla
+   vuelven a ser = mientras el menú sube. Mismas funciones en los dos estados para
+   que el navegador interpole cada una */
+.menu__x { position: relative; display: block; width: 100%; aspect-ratio: 1; }
+.menu__x::before,
+.menu__x::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 141.42%;
+  height: 1px;
+  background: #8d8d8d;
+  transform: translate(-50%, calc(-50% - 2px)) rotate(0deg) scaleX(0.68);
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.menu__x::after { transform: translate(-50%, calc(-50% + 2px)) rotate(0deg) scaleX(0.68); }
+.menu.is-abierto .menu__x::before,
+.menu.is-abierto .menu__x::after { transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.35s; }
+.menu.is-abierto .menu__x::before { transform: translate(-50%, -50%) rotate(45deg) scaleX(1); }
+.menu.is-abierto .menu__x::after { transform: translate(-50%, -50%) rotate(-45deg) scaleX(1); }
 .menu__imagen { display: none; }
 .menu__logo { grid-column: 1; grid-row: 2; align-self: end; width: 60px; }
 .menu__logo img { width: 100%; }
@@ -590,7 +634,7 @@ em { font-style: italic; }
 .menu__foto.is-activa { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .menu, .menu.is-abierto, .menu__nav a, .menu__foto { transition: none; }
+  .menu, .menu.is-abierto, .menu__nav a, .menu__foto, .menu__x::before, .menu__x::after { transition: none !important; }
 }
 
 /* =========================================================
