@@ -26,7 +26,7 @@
 - Cabecera, menú y pie se repiten en cada página HTML: al cambiarlos, actualizar todas las páginas. `<body data-pagina="…">` indica qué imagen muestra el menú al abrirse.
 - Vídeo spot (sección de retos): la carga, reproducción, reinicio y sonido según visibilidad van en `js/main.js` con IntersectionObserver, no con E29 (dentro de una sección fijada E19, E29 calcula mal la entrada y salida). El botón de sonido es E30.
 - Portadas con imagen (todas menos `index.html`, que es vídeo): además de E16, zoom lento al cargar pedido expresamente (E17 solo hace zoom con el scroll y la imagen seguiría quieta): animación CSS `hero-zoom` en la `<img>` (no en el `<picture>`, que mueve E16), de 1 a 1,08 en 14 s, solo sin movimiento reducido.
-- Efectos fuera del kit, pedidos expresamente: foco de luz que sigue al ratón en el lema del pie (`data-foco`, en `js/main.js`), entrada del menú de arriba abajo, desplegables del acordeón y cajas del mapa al pasar el ratón (CSS).
+- Efectos fuera del kit, pedidos expresamente: foco de luz que sigue al ratón en el lema del pie (`data-foco`, en `js/main.js`), entrada del menú de arriba abajo, desplegables del acordeón, cajas del mapa al pasar el ratón y línea amarilla (#FFDE00, 2 px) que se dibuja de izquierda a derecha bajo cada enlace del menú del pie al pasar el ratón y se recoge hacia la derecha al salir (CSS).
 
 - En `data-expand` (E19) escribir los porcentajes sin ceros finales (`16.9%`, no `16.90%`): GSAP los interpola mal.
 - Las máscaras de E09/E10 se amplían por abajo en `estilos.css` (`[data-reveal="lines"] > div`) para no cortar g, p, y. No quitar esa regla.
