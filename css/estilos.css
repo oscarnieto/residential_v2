@@ -2079,6 +2079,8 @@ em { font-style: italic; }
   .eq-titulo { margin-top: calc(65.9 * var(--s)); font-size: calc(34 * var(--s)); }
   .eq-equipo { gap: calc(55 * var(--s)) calc(18 * var(--s)); margin-top: calc(67.1 * var(--s)); }
   .eq-persona { flex: 0 0 calc(304 * var(--s)); }
+  /* España tiene 6 personas: 3 por fila (3 tarjetas + 2 huecos) para que queden dos filas completas */
+  .eq-espana .eq-equipo { max-width: calc(948 * var(--s)); margin-inline: auto; }
   .eq-persona__etiqueta { bottom: calc(11 * var(--s)); }
   .eq-persona__ciudad {
     width: calc(98 * var(--s));
