@@ -208,6 +208,28 @@ em { font-style: italic; }
 }
 .acordeon__boton[aria-expanded="true"] .acordeon__icono { transform: none; }
 
+/* Al pasar el ratón, el texto y la flecha bajan al 80 % de opacidad con un barrido
+   de izquierda a derecha (pedido expresamente). Máscara de dos capas: una franja
+   opaca de 1 px abajo para que la línea separadora no cambie, y un degradado
+   (80 % → 100 %) al 250 % de ancho que se desliza al pasar el ratón */
+.acordeon__boton {
+  -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(to right, rgba(0, 0, 0, 0.8) 40%, #000 60%);
+  mask-image: linear-gradient(#000, #000), linear-gradient(to right, rgba(0, 0, 0, 0.8) 40%, #000 60%);
+  -webkit-mask-size: 100% 1px, 250% 100%;
+  mask-size: 100% 1px, 250% 100%;
+  -webkit-mask-position: 0 100%, 100% 0;
+  mask-position: 0 100%, 100% 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: -webkit-mask-position 0.6s cubic-bezier(0.4, 0, 0.2, 1), mask-position 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .acordeon__boton:hover {
+    -webkit-mask-position: 0 100%, 0 0;
+    mask-position: 0 100%, 0 0;
+  }
+}
+
 /* El panel se despliega animando la altura (0fr → 1fr) */
 .acordeon__panel {
   display: grid;
@@ -250,6 +272,9 @@ em { font-style: italic; }
   object-fit: cover;
   object-position: 50% 69%;
 }
+/* Marco del parallax suave (E16): absoluto para tener alto definido también
+   donde .red__imagen usa aspect-ratio */
+.red__fondo { position: absolute; inset: 0; }
 .red__imagen::after {
   content: "";
   position: absolute;
@@ -537,12 +562,14 @@ em { font-style: italic; }
 @media (max-width: 767px) {
   /* Datos: encuadre de la imagen y cifras en fila deslizable */
   .red__imagen { aspect-ratio: 402 / 524; min-height: 0; overflow: hidden; }
-  .red__imagen img {
+  /* Encuadre de Figma (top -20,29 % y alto 127,48 % de la caja) pasado al <picture>
+     del parallax, que mide 115 % de la caja: a mitad de recorrido queda como en Figma */
+  .red__fondo picture > img {
     inset: auto;
     left: -43.72%;
-    top: -20.29%;
+    top: -10.8%;
     width: 258.7%;
-    height: 127.48%;
+    height: 111%;
     max-width: none;
     object-fit: fill;
   }
