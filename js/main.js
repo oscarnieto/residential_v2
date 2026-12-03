@@ -805,6 +805,20 @@
     pie.addEventListener('mouseleave', function () { apuntar(null, null); });
   }
 
+  /* ---------- Botón de menú fijo: se oculta cuando el pie llega a su altura ----------
+     Se mide la posición real del pie en cada scroll (con E24 sube por encima de la
+     sección anterior, así que no basta con su posición en el documento) */
+  var menuFijo = document.querySelector('.menu-fijo');
+  var pieFinal = document.querySelector('footer');
+  if (menuFijo && pieFinal) {
+    var comprobarPie = function () {
+      menuFijo.classList.toggle('is-oculto', pieFinal.getBoundingClientRect().top < menuFijo.offsetHeight);
+    };
+    window.addEventListener('scroll', comprobarPie, { passive: true });
+    window.addEventListener('resize', comprobarPie);
+    comprobarPie();
+  }
+
   /* ---------- Menú ---------- */
   var menu = document.getElementById('menu');
   var abrir = document.querySelector('.cabecera__menu');

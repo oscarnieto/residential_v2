@@ -23,15 +23,20 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
-  <link rel="stylesheet" href="css/estilos.css?v=202612030948">
+  <link rel="stylesheet" href="css/estilos.css?v=202612031012">
 </head>
 <body data-pagina="inicio">
 
-  <header class="cabecera" data-reveal="up" data-distance="-80" data-delay="0.1">
+  <!-- Botón de menú fijo en toda la página: su color se adapta al fondo
+       (mix-blend-mode) y se oculta al llegar al pie (js/main.js) -->
+  <div class="menu-fijo" data-reveal="up" data-distance="-80" data-delay="0.1">
     <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu">
       <img src="icons/menu.svg" width="22" height="5" alt="">
       <span>Menú</span>
     </button>
+  </div>
+
+  <header class="cabecera" data-reveal="up" data-distance="-80" data-delay="0.1">
     <a class="cabecera__logo" href="#inicio" aria-label="Savills, ir al inicio">
       <img src="icons/logo-savills.svg" width="58" height="58" alt="Savills">
     </a>
@@ -83,7 +88,7 @@
               <h3 class="acordeon__cabecera">
                 <button class="acordeon__boton" type="button" id="dif-1-btn" aria-expanded="true" aria-controls="dif-1">
                   Visión estratégica
-                  <img class="acordeon__icono" src="icons/triangulo.svg" width="7" height="6" alt="">
+                  <span class="acordeon__icono" aria-hidden="true"></span>
                 </button>
               </h3>
               <div class="acordeon__panel" id="dif-1" role="region" aria-labelledby="dif-1-btn">
@@ -94,7 +99,7 @@
               <h3 class="acordeon__cabecera">
                 <button class="acordeon__boton" type="button" id="dif-2-btn" aria-expanded="false" aria-controls="dif-2">
                   Definición de producto
-                  <img class="acordeon__icono" src="icons/triangulo.svg" width="7" height="6" alt="">
+                  <span class="acordeon__icono" aria-hidden="true"></span>
                 </button>
               </h3>
               <div class="acordeon__panel" id="dif-2" role="region" aria-labelledby="dif-2-btn">
@@ -105,7 +110,7 @@
               <h3 class="acordeon__cabecera">
                 <button class="acordeon__boton" type="button" id="dif-3-btn" aria-expanded="false" aria-controls="dif-3">
                   Conocimiento de mercado
-                  <img class="acordeon__icono" src="icons/triangulo.svg" width="7" height="6" alt="">
+                  <span class="acordeon__icono" aria-hidden="true"></span>
                 </button>
               </h3>
               <div class="acordeon__panel" id="dif-3" role="region" aria-labelledby="dif-3-btn">
@@ -116,7 +121,7 @@
               <h3 class="acordeon__cabecera">
                 <button class="acordeon__boton" type="button" id="dif-4-btn" aria-expanded="false" aria-controls="dif-4">
                   Posicionamiento y pricing
-                  <img class="acordeon__icono" src="icons/triangulo.svg" width="7" height="6" alt="">
+                  <span class="acordeon__icono" aria-hidden="true"></span>
                 </button>
               </h3>
               <div class="acordeon__panel" id="dif-4" role="region" aria-labelledby="dif-4-btn">
@@ -127,7 +132,7 @@
               <h3 class="acordeon__cabecera">
                 <button class="acordeon__boton" type="button" id="dif-5-btn" aria-expanded="false" aria-controls="dif-5">
                   Estrategia comercial
-                  <img class="acordeon__icono" src="icons/triangulo.svg" width="7" height="6" alt="">
+                  <span class="acordeon__icono" aria-hidden="true"></span>
                 </button>
               </h3>
               <div class="acordeon__panel" id="dif-5" role="region" aria-labelledby="dif-5-btn">
@@ -138,7 +143,7 @@
               <h3 class="acordeon__cabecera">
                 <button class="acordeon__boton" type="button" id="dif-6-btn" aria-expanded="false" aria-controls="dif-6">
                   Seguimiento y optimización
-                  <img class="acordeon__icono" src="icons/triangulo.svg" width="7" height="6" alt="">
+                  <span class="acordeon__icono" aria-hidden="true"></span>
                 </button>
               </h3>
               <div class="acordeon__panel" id="dif-6" role="region" aria-labelledby="dif-6-btn">
@@ -333,6 +338,6 @@
   <script src="scroll-kit/js/scroll-kit.js"></script>
 
   <!-- JS del proyecto -->
-  <script src="js/main.js?v=202612030948"></script>
+  <script src="js/main.js?v=202612031012"></script>
 </body>
 </html>

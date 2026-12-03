@@ -94,9 +94,30 @@ em { font-style: italic; }
   font: 400 12px/1.218 var(--sans);
 }
 .cabecera__menu { display: flex; align-items: center; gap: 10px; justify-self: start; padding-block: 10px; }
-.cabecera__logo { width: 44px; }
+.cabecera__logo { grid-column: 2; width: 44px; }
 .cabecera__logo img { width: 100%; }
-.cabecera__web { justify-self: end; }
+.cabecera__web { grid-column: 3; justify-self: end; }
+
+/* Botón de menú fijo, en el sitio que ocupaba en la cabecera. Con
+   mix-blend-mode: difference el blanco se invierte sobre lo que tiene debajo
+   (claro sobre oscuro y oscuro sobre claro). Va en la capa exterior: si la
+   llevara el botón, se mezclaría solo dentro de ella (E13 le pone transform).
+   Al llegar el pie, js/main.js le pone .is-oculto */
+.menu-fijo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-left: var(--pad);
+  color: #fff;
+  font: 400 12px/1.218 var(--sans);
+  mix-blend-mode: difference;
+}
+.menu-fijo .cabecera__menu { transition: opacity 0.4s ease, visibility 0s; }
+.menu-fijo.is-oculto .cabecera__menu { opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s 0.4s; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -199,22 +220,38 @@ em { font-style: italic; }
   letter-spacing: -0.02em;
   text-align: left;
 }
+/* Icono +: dos trazos de 1 px. Al abrir, el vertical gira 90° y queda sobre el
+   horizontal (−); al cerrar vuelve a ser + */
 .acordeon__icono {
+  position: relative;
   flex: none;
-  width: 7px;
-  margin-right: 0.5px;
-  transform: rotate(180deg);
+  width: 14px;
+  height: 14px;
+}
+.acordeon__icono::before,
+.acordeon__icono::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  margin-top: -0.5px;
+  background: currentColor;
+}
+.acordeon__icono::after {
+  transform: rotate(90deg);
   transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.acordeon__boton[aria-expanded="true"] .acordeon__icono { transform: none; }
+.acordeon__boton[aria-expanded="true"] .acordeon__icono::after { transform: rotate(180deg); }
 
-/* Al pasar el ratón, el texto y la flecha bajan al 80 % de opacidad con un barrido
+/* Al pasar el ratón, el texto y la flecha bajan al 50 % de opacidad con un barrido
    de izquierda a derecha (pedido expresamente). Máscara de dos capas: una franja
    opaca de 1 px abajo para que la línea separadora no cambie, y un degradado
-   (80 % → 100 %) al 250 % de ancho que se desliza al pasar el ratón */
+   (50 % → 100 %) al 250 % de ancho que se desliza al pasar el ratón */
 .acordeon__boton {
-  -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(to right, rgba(0, 0, 0, 0.8) 40%, #000 60%);
-  mask-image: linear-gradient(#000, #000), linear-gradient(to right, rgba(0, 0, 0, 0.8) 40%, #000 60%);
+  -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(to right, rgba(0, 0, 0, 0.5) 40%, #000 60%);
+  mask-image: linear-gradient(#000, #000), linear-gradient(to right, rgba(0, 0, 0, 0.5) 40%, #000 60%);
   -webkit-mask-size: 100% 1px, 250% 100%;
   mask-size: 100% 1px, 250% 100%;
   -webkit-mask-position: 0 100%, 100% 0;
@@ -252,7 +289,7 @@ em { font-style: italic; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .acordeon__panel, .acordeon__item.is-open .acordeon__panel, .acordeon__icono { transition: none; }
+  .acordeon__panel, .acordeon__item.is-open .acordeon__panel, .acordeon__icono::after { transition: none; }
 }
 
 /* ---------- Red internacional ---------- */
@@ -676,6 +713,11 @@ em { font-style: italic; }
   }
   .cabecera__menu { gap: calc(10 * var(--s)); }
   .cabecera__logo { width: calc(58 * var(--s)); }
+  .menu-fijo {
+    height: calc(58 * var(--s));
+    padding-left: max(var(--pad), calc((100% - 1270 * var(--s)) / 2));
+    font-size: max(12px, calc(12 * var(--s)));
+  }
 
   /* Hero */
   .hero { min-height: calc(720 * var(--s)); }
@@ -705,6 +747,7 @@ em { font-style: italic; }
     padding: calc(11 * var(--s)) 0 calc(13 * var(--s));
     font-size: max(17px, calc(25 * var(--s)));
   }
+  .acordeon__icono { width: max(14px, calc(16 * var(--s))); height: max(14px, calc(16 * var(--s))); }
   .acordeon__contenido p {
     margin-bottom: calc(8 * var(--s));
     padding: calc(15 * var(--s)) 0 calc(21 * var(--s));
