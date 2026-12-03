@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
-  <link rel="stylesheet" href="css/estilos.css?v=202612031115">
+  <link rel="stylesheet" href="css/estilos.css?v=202612031210">
 </head>
 <body data-pagina="servicios">
 
@@ -70,6 +70,22 @@
       </div>
 
       <div class="sv-circulo" data-circulo>
+        <!-- Anillos de fondo (Figma 275:1114–1119): concéntricos con el círculo, en las
+             mismas unidades que su SVG (círculo de 582, centro en 291). Halo suave dentro
+             del primero; se dibujan al aparecer y se separan un poco con el scroll (js/main.js) -->
+        <svg class="sv-circulo__anillos" viewBox="-169 -169 920 920" aria-hidden="true">
+          <defs>
+            <radialGradient id="sv-halo" cx="291" cy="291" r="337.8" gradientUnits="userSpaceOnUse">
+              <stop offset="0.55" stop-color="#fff" stop-opacity="0.55"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle class="sv-anillos__halo" cx="291" cy="291" r="337.8" fill="url(#sv-halo)"/>
+          <path class="sv-anillo sv-anillo--1" d="M291 -46.8 a337.8 337.8 0 1 1 0 675.6 a337.8 337.8 0 1 1 0 -675.6"/>
+          <path class="sv-anillo sv-anillo--2" d="M291 -96.95 a387.95 387.95 0 1 1 0 775.9 a387.95 387.95 0 1 1 0 -775.9"/>
+          <path class="sv-anillo sv-anillo--3" d="M291 -145.31 a436.31 436.31 0 1 1 0 872.62 a436.31 436.31 0 1 1 0 -872.62"/>
+          <path class="sv-anillo sv-anillo--puntos" d="M291 -161.77 a452.77 452.77 0 1 1 0 905.54 a452.77 452.77 0 1 1 0 -905.54"/>
+        </svg>
         <svg class="sv-circulo__linea" viewBox="0 0 582 582" aria-hidden="true">
           <path class="sv-circulo__arco" d="M291 1.5 A289.5 289.5 0 1 1 216.07 11.37" fill="none" stroke="#25273A" stroke-width="3"/>
           <path class="sv-circulo__flecha" d="M221.87 9.82 L206.29 21.24 L202.67 7.72 Z" fill="#25273A"/>
@@ -282,6 +298,6 @@
   <script src="scroll-kit/js/scroll-kit.js"></script>
 
   <!-- JS del proyecto -->
-  <script src="js/main.js?v=202612031115"></script>
+  <script src="js/main.js?v=202612031210"></script>
 </body>
 </html>

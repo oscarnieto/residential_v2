@@ -1378,6 +1378,26 @@ em { font-style: italic; }
   margin: 48px auto 0;
 }
 .sv-circulo__linea { display: block; width: 100%; height: var(--c); overflow: visible; }
+/* Anillos de fondo: SVG de 920 unidades (el círculo mide 582) centrado en el círculo.
+   Va detrás del texto (z-index -1 dentro de .sv-intro, que se aísla). Trazos de
+   ~1 px a 1440 (1,25 unidades) cada vez más tenues hacia fuera; el exterior, punteado */
+.sv-intro { isolation: isolate; overflow-x: clip; } /* en móvil los anillos sobresalen por los lados */
+.sv-circulo__anillos {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(var(--c) / 2);
+  width: calc(var(--c) * 920 / 582);
+  height: calc(var(--c) * 920 / 582);
+  translate: -50% -50%;
+  overflow: visible;
+  pointer-events: none;
+}
+.sv-anillo { fill: none; stroke: var(--navy); stroke-width: 1.25; }
+.sv-anillo--1 { stroke-opacity: 0.22; }
+.sv-anillo--2 { stroke-opacity: 0.15; }
+.sv-anillo--3 { stroke-opacity: 0.1; }
+.sv-anillo--puntos { stroke-opacity: 0.3; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 0 9; }
 .sv-circulo__puntos { position: absolute; inset: 0 0 auto; height: var(--c); }
 .sv-circulo__puntos li { position: absolute; }
 .sv-punto {

@@ -305,6 +305,37 @@
           tl.to(b, { scale: 1, ease: 'back.out(2.5)', duration: 0.45 }, duracion * angulos[i] / 345 - 0.1);
         });
         tl.to(flecha, { autoAlpha: 1, duration: 0.3 }, duracion - 0.1);
+
+        /* Anillos de fondo: a la vez que la línea, el halo aparece y los anillos se
+           dibujan uno tras otro desde el más cercano (empiezan arriba, en sentido
+           horario); el punteado aparece al final. Con el scroll, cada anillo pasa de
+           algo más pequeño a algo más grande (más cuanto más lejos está), así que se
+           separan al bajar, y el punteado gira. Tamaño de Figma con el círculo en el
+           centro de la pantalla. Pedido expresamente; no está en ScrollKit. */
+        var halo = circulo.querySelector('.sv-anillos__halo');
+        var anillos = Array.prototype.slice.call(circulo.querySelectorAll('.sv-anillo'));
+        var puntosAnillo = circulo.querySelector('.sv-anillo--puntos');
+        if (anillos.length) {
+          var trazos = anillos.filter(function (a) { return a !== puntosAnillo; });
+          gsap.set(anillos, { svgOrigin: '291 291' });
+          trazos.forEach(function (a) {
+            var l = a.getTotalLength();
+            gsap.set(a, { strokeDasharray: l, strokeDashoffset: l });
+          });
+          gsap.set([halo, puntosAnillo], { autoAlpha: 0 });
+          tl.to(halo, { autoAlpha: 1, duration: 1.4, ease: 'power1.out' }, 0);
+          trazos.forEach(function (a, i) {
+            tl.to(a, { strokeDashoffset: 0, duration: 1.9, ease: 'power2.inOut' }, 0.15 + i * 0.3);
+          });
+          tl.to(puntosAnillo, { autoAlpha: 1, duration: 1.2, ease: 'power1.out' }, 1.2);
+
+          var recorrido = { trigger: circulo, start: 'top bottom', end: 'bottom top', scrub: true };
+          anillos.forEach(function (a, i) {
+            var d = 0.02 * (i + 1);
+            gsap.fromTo(a, { scale: 1 - d }, { scale: 1 + d, ease: 'none', scrollTrigger: recorrido });
+          });
+          gsap.fromTo(puntosAnillo, { rotation: -20 }, { rotation: 20, ease: 'none', scrollTrigger: recorrido });
+        }
       });
     }
   }
