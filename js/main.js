@@ -799,6 +799,39 @@
     }, { passive: true });
     window.addEventListener('resize', actualizar);
     actualizar();
+
+    // Barra arrastrable: al pulsar en ella el tramo grueso salta bajo el puntero
+    // (si no se pulsa sobre él) y al arrastrar el carrusel le sigue
+    if (pulgar) {
+      var agarre = null;
+      var moverA = function (x) {
+        var rect = barra.getBoundingClientRect();
+        var recorrido = rect.width - pulgar.offsetWidth;
+        var avance = recorrido > 0 ? Math.min(1, Math.max(0, (x - rect.left - agarre) / recorrido)) : 0;
+        pista.scrollLeft = avance * (pista.scrollWidth - pista.clientWidth);
+      };
+      barra.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault();
+        var p = pulgar.getBoundingClientRect();
+        agarre = e.clientX >= p.left && e.clientX <= p.right ? e.clientX - p.left : pulgar.offsetWidth / 2;
+        destino = null;
+        barra.setPointerCapture(e.pointerId);
+        barra.classList.add('is-arrastrando');
+        pista.classList.add('is-desde-barra');
+        moverA(e.clientX);
+      });
+      barra.addEventListener('pointermove', function (e) {
+        if (agarre !== null) moverA(e.clientX);
+      });
+      var soltar = function () {
+        agarre = null;
+        barra.classList.remove('is-arrastrando');
+        pista.classList.remove('is-desde-barra');
+      };
+      barra.addEventListener('pointerup', soltar);
+      barra.addEventListener('pointercancel', soltar);
+    }
   });
 
   /* ---------- Logotipos de promotoras (Track Record) ----------

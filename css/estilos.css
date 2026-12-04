@@ -1690,7 +1690,10 @@ em { font-style: italic; }
 
 /* Barra de desplazamiento bajo el carrusel: línea fina hasta el borde derecho
    y un tramo grueso que se mueve con el scroll del carrusel (js/main.js) */
-.tr-barra { position: relative; height: 3px; margin: 48px 0 0 var(--pad); }
+.tr-barra { position: relative; height: 3px; margin: 48px 0 0 var(--pad); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.tr-barra.is-arrastrando { cursor: grabbing; }
+/* Área de pulsación más alta que la línea para poder agarrarla con facilidad */
+.tr-barra::after { content: ""; position: absolute; left: 0; right: 0; top: -14px; bottom: -14px; }
 .tr-barra::before {
   content: "";
   position: absolute;
@@ -1730,6 +1733,8 @@ em { font-style: italic; }
   scrollbar-width: none;
 }
 .tr-carrusel::-webkit-scrollbar { display: none; }
+/* Mientras se arrastra la barra, sin snap para que el carrusel la siga suave */
+.tr-carrusel.is-desde-barra { scroll-snap-type: none; }
 .tr-proyecto { flex: 0 0 78%; scroll-snap-align: start; }
 .tr-proyecto__enlace { display: block; color: #000; -webkit-user-drag: none; }
 .tr-proyecto__media {
