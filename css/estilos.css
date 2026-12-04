@@ -1909,7 +1909,18 @@ em { font-style: italic; }
   right: 0;
   bottom: 0;
   padding: 120px var(--pad) 96px;
+}
+/* El degradado va en la foto y no en el texto: el texto sube al taparse
+   (data-stack-move) y el degradado dejaría un corte al moverse con él */
+.tr-slide > picture::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+  pointer-events: none;
 }
 .tr-slide__etiqueta { font: italic 400 clamp(28px, 4vw, 45px)/1.1 var(--serif); }
 .tr-slide__nombre { margin-top: 4px; font: 700 clamp(30px, 4.5vw, 50px)/1.1 var(--sans); }
