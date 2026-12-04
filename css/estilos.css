@@ -1908,7 +1908,7 @@ em { font-style: italic; }
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 120px var(--pad) 32px;
+  padding: 120px var(--pad) 96px;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
 }
 .tr-slide__etiqueta { font: italic 400 clamp(28px, 4vw, 45px)/1.1 var(--serif); }
@@ -1963,7 +1963,7 @@ em { font-style: italic; }
 
   .tr-producto { padding: calc(179.4 * var(--s)) 0 calc(148.6 * var(--s)); }
   .tr-producto--internacional { padding-top: calc(148.45 * var(--s)); }
-  .tr-slide__texto { padding: calc(200 * var(--s)) var(--pad) calc(38.7 * var(--s)); }
+  .tr-slide__texto { padding: calc(200 * var(--s)) var(--pad) calc(170 * var(--s)); }
   .tr-slide__etiqueta { font-size: calc(45 * var(--s)); }
   .tr-slide__nombre { margin-top: calc(4 * var(--s)); font-size: calc(50 * var(--s)); }
   .tr-slide__ciudad { margin-top: calc(10 * var(--s)); font-size: max(12px, calc(14 * var(--s))); }
