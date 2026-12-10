@@ -5,7 +5,16 @@
 - Trabajar siempre directamente sobre `main`, sin ramas ni pull requests.
 - Si `git push` o `curl` fallan con «SSL certificate … unable to get local issuer certificate», es la red corporativa (inspección HTTPS de Versa Networks): usar `/usr/bin/git` y `/usr/bin/curl` del sistema, que confían en los certificados del llavero de macOS. No desactivar la verificación SSL.
 - **Cada vez que se haga un cambio**, terminar la respuesta con el enlace de GitHub Pages para verlo, con `?v=<hash corto del commit>` al final para evitar la caché (p. ej. `https://oscarnieto.github.io/residential_v2/?v=a1b2c3d`). Si el cambio es en otra página, enlazar esa página.
-- GitHub Pages deja `css/estilos.css` y `js/main.js` 10 minutos en la caché del navegador y el `?v=` del enlace solo renueva la página: al cambiar cualquiera de los dos, actualizar el `?v=AAAAMMDDhhmm` de su `<link>`/`<script>` en **todas** las páginas HTML para que el cambio se vea al momento.
+- Se editan los originales (`css/estilos.css`, `js/main.js` y los del kit), pero las páginas cargan las versiones minificadas (`css/estilos.min.css`, `js/main.min.js`, `scroll-kit/css/scroll-kit.min.css`, `scroll-kit/js/scroll-kit.min.js`): después de cambiar cualquiera de ellos, ejecutar `./build.sh` (esbuild con `npx`) antes del commit y subir también los `.min`.
+- GitHub Pages deja el CSS y el JS 10 minutos en la caché del navegador y el `?v=` del enlace solo renueva la página: al cambiar cualquiera de esos archivos, actualizar el `?v=AAAAMMDDhhmm` de su `.min` en el `<link>`/`<script>` de **todas** las páginas HTML para que el cambio se vea al momento.
+
+## Seguridad (política de Savills, skill `seguridad-aplicaciones`)
+
+- Revisión del 10/12/2026: cumplen todos los controles que dependen del código. Siguen abiertos los que dependen de las cabeceras del servidor, que GitHub Pages no permite definir (INFO-01, HDR-01, HDR-03 y la parte de Permissions-Policy de HDR-04). El archivo `_headers` (formato de Netlify y Cloudflare Pages) los cierra cuando la web se publique en un alojamiento que permita cabeceras.
+- INFO-02: GSAP 3.15.0 y Lenis 1.3.27 se sirven desde `js/vendor/` (descargados de jsDelivr y comprobados con su hash SRI), sin versión en la ruta ni en la cabecera del archivo; se conserva la línea de licencia. El código de las librerías no se toca. Para actualizarlas, descargar la nueva versión y quitar de nuevo la cabecera con la versión.
+- Los originales sin minificar y la documentación interna (`CLAUDE.md`, `README.md`, `build.sh`) no se publican: GitHub Pages usa Jekyll solo para copiar archivos, y `_config.yml` los excluye. Por eso ya no hay `.nojekyll`; Jekyll tampoco publica los archivos que empiezan por `_` o por `.`.
+- La CSP va en un `<meta>`, igual en todas las páginas: `script-src 'self'` y el hash del script incrustado del `<head>`. Si ese script cambia, recalcular su hash en las 6 páginas y en `_headers`. No usar atributos `style=""` ni `on…=""`, ni scripts incrustados nuevos. Los enlaces con `target="_blank"` llevan `rel="noopener"`.
+- `.claude/skills/scrollkit/plantilla.html` sigue cargando las librerías desde jsDelivr: al crear una página nueva desde ella, cambiarlas por `js/vendor/` y los `.min` y copiar la CSP de las demás páginas.
 - Antes de dar el enlace, esperar a que el despliegue termine: consultar `https://api.github.com/repos/oscarnieto/residential_v2/actions/runs?per_page=1` hasta que `head_sha` coincida con el commit subido y `status` sea `completed` (si `conclusion` no es `success`, avisar).
 
 ## Maquetación desde Figma
@@ -33,7 +42,7 @@
 - Con E16, el marco necesita alto explícito (no `aspect-ratio`): Safari no resuelve la altura en % de la imagen y aparece una franja del fondo.
 - Elementos al final de la página (p. ej. la marca del pie) necesitan `data-start="top bottom"`: nunca llegan al 85 % de la pantalla y no se animarían.
 
-- Usar exclusivamente ScrollKit (skill `scrollkit`). Archivos del kit: `scroll-kit/css/scroll-kit.css` y `scroll-kit/js/scroll-kit.js`.
+- Usar exclusivamente ScrollKit (skill `scrollkit`). Archivos del kit: `scroll-kit/css/scroll-kit.css` y `scroll-kit/js/scroll-kit.js` (se publican minificados con `./build.sh`).
 - Catálogo de efectos con códigos E01–E31, snippets y recetas: `.claude/skills/scrollkit/EFECTOS.md`. Leerlo antes de añadir cualquier animación.
 - Cuando se pida un efecto por código (p. ej. "E16 en la galería"), aplicar el snippet exacto de su ficha.
 - No modificar los archivos del kit salvo petición expresa. El diseño va en el CSS del proyecto.

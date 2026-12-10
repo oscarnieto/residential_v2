@@ -1,0 +1,12 @@
+# GitHub Pages (Jekyll): solo copia los archivos; no se usa ninguna plantilla.
+# No se publican los originales sin minificar ni la documentación interna
+# (política de seguridad, INFO-02 e INFO-05). Se editan los originales y
+# ./build.sh genera los .min que sí se publican.
+exclude:
+  - js/main.js
+  - css/estilos.css
+  - scroll-kit/js/scroll-kit.js
+  - scroll-kit/css/scroll-kit.css
+  - CLAUDE.md
+  - README.md
+  - build.sh
