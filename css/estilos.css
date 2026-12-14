@@ -2116,7 +2116,7 @@ em { font-style: italic; }
   .eq-titulo { margin-top: calc(65.9 * var(--s)); font-size: calc(34 * var(--s)); }
   .eq-equipo { gap: calc(55 * var(--s)) calc(18 * var(--s)); margin-top: calc(67.1 * var(--s)); }
   .eq-persona { flex: 0 0 calc(304 * var(--s)); }
-  /* España y el equipo global tienen 6 personas: 3 por fila (3 tarjetas + 2 huecos) para que queden dos filas completas */
+  /* 3 por fila (3 tarjetas + 2 huecos) en España (6 personas) y en el equipo global (5, la última fila centrada) */
   .eq-espana .eq-equipo,
   .eq-global .eq-equipo { max-width: calc(948 * var(--s)); margin-inline: auto; }
   .eq-persona__etiqueta { bottom: calc(11 * var(--s)); }
