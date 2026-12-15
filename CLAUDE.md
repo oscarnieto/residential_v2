@@ -8,6 +8,12 @@
 - Se editan los originales (`css/estilos.css`, `js/main.js` y los del kit), pero las páginas cargan las versiones minificadas (`css/estilos.min.css`, `js/main.min.js`, `scroll-kit/css/scroll-kit.min.css`, `scroll-kit/js/scroll-kit.min.js`): después de cambiar cualquiera de ellos, ejecutar `./build.sh` (esbuild con `npx`) antes del commit y subir también los `.min`.
 - GitHub Pages deja el CSS y el JS 10 minutos en la caché del navegador y el `?v=` del enlace solo renueva la página: al cambiar cualquiera de esos archivos, actualizar el `?v=AAAAMMDDhhmm` de su `.min` en el `<link>`/`<script>` de **todas** las páginas HTML para que el cambio se vea al momento.
 
+## Copia en Azure DevOps (repo de la empresa)
+
+- La web también está en el repo `Residencial Obra nueva` del proyecto `Marketing_oscar` de Azure DevOps (`https://sandesarrollo@dev.azure.com/sandesarrollo/Marketing_oscar/_git/Residencial%20Obra%20nueva`, remoto `devops`), en su única rama `claude/clever-brahmagupta-abt3is` (no tiene `main`). Desde el 15/12/2026 sustituye a la web anterior, cuyo historial se conserva debajo.
+- Los historiales no tienen relación: no hacer merge ni push de `main` a DevOps. Para actualizarlo (solo cuando el usuario lo pida): en una copia aparte (`git worktree add <dir> devops-v2`, rama que sigue a la de DevOps), quitar todo salvo `azure-pipelines.yml` y `security/`, traer el árbol de `main` (`git checkout main -- .`), pasar `bash security/checks/run_all.sh .`, hacer commit y `git push devops devops-v2:claude/clever-brahmagupta-abt3is`.
+- `azure-pipelines.yml` y `security/` son el gate de seguridad corporativo (secretos, análisis estático y cabeceras); solo existen en DevOps. El pipeline corre en pull requests a `main`.
+
 ## Seguridad (política de Savills, skill `seguridad-aplicaciones`)
 
 - Revisión del 10/12/2026: cumplen todos los controles que dependen del código. Siguen abiertos los que dependen de las cabeceras del servidor, que GitHub Pages no permite definir (INFO-01, HDR-01, HDR-03 y la parte de Permissions-Policy de HDR-04). El archivo `_headers` (formato de Netlify y Cloudflare Pages) los cierra cuando la web se publique en un alojamiento que permita cabeceras.
