@@ -29,10 +29,9 @@
   /* ---------- Vídeo spot ----------
      - Se descarga al acercarse (versión ligera en móvil).
      - Se reproduce mientras se ve; al salir se pausa y vuelve al principio.
-     - El sonido se oye mientras está en pantalla y se silencia al salir.
-       Los navegadores solo permiten audio si el visitante ya ha hecho clic,
-       tocado o pulsado una tecla en la página; si no, sigue en silencio y el
-       botón de sonido (E30) lo activa.
+     - Empieza en silencio; el sonido solo se activa con el botón (E30).
+       Una vez activado, se oye mientras está en pantalla y se silencia al
+       salir; si el visitante lo vuelve a silenciar, sigue en silencio.
      No usa E29 porque, dentro de una sección fijada (E19), ScrollKit calcula
      mal cuándo entra y sale de pantalla. */
   var spot = document.getElementById('spot');
@@ -41,7 +40,7 @@
     var srcSpot = window.innerWidth < 768 ? spot.getAttribute('data-spot-movil') : spot.getAttribute('data-spot');
     var visible = false;      // alguna parte en pantalla → se reproduce
     var enPantalla = false;   // al menos un 30 % en pantalla → con sonido
-    var quiereSonido = true;  // false si el visitante lo silencia con el botón
+    var quiereSonido = false; // true cuando el visitante activa el sonido con el botón
     spot.muted = true;
 
     var puedeSonar = function () {
@@ -77,14 +76,6 @@
       if (visible && spot.paused) reproducir();
       if (!visible && !spot.paused) { spot.pause(); spot.currentTime = 0; }
     }, { threshold: [0, 0.3, 0.6] }).observe(spot);
-
-    // Primer clic, toque o tecla con el spot en pantalla: el audio se activa ya
-    ['pointerdown', 'keydown'].forEach(function (tipo) {
-      document.addEventListener(tipo, function (e) {
-        if (boton && e.target === boton) return;
-        setTimeout(aplicarSonido, 0);
-      }, true);
-    });
 
     if (boton) {
       // Se ejecuta antes que el de ScrollKit, que es el que cambia el silencio
